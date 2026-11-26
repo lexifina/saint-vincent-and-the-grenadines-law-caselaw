@@ -2,13 +2,13 @@
 
 Judgments of the Eastern Caribbean Supreme Court in and for Saint Vincent and the Grenadines (the High Court of Justice and the Eastern Caribbean Court of Appeal), and of the Privy Council on appeal, as the Eastern Caribbean Supreme Court publishes them on [judgments.eccourts.org](https://judgments.eccourts.org/category/saint-vincent-the-grenadines/): one file and one commit per decision, dated noon America/St_Vincent on the day of judgment the court records. Private.
 
-**What is in it now:** 1011 decisions (877 High Court, 132 Court of Appeal, 2 Privy Council), 1990 to 2026, under `high-court/`, `court-of-appeal/`, `privy-council/`, by year. The site lists 1345 Saint Vincent and the Grenadines entries; the rest are listed below.
+**What is in it now:** 1010 decisions (876 High Court, 132 Court of Appeal, 2 Privy Council), 1990 to 2026, under `high-court/`, `court-of-appeal/`, `privy-council/`, by year. The site lists 1345 Saint Vincent and the Grenadines entries; the rest are listed below.
 
 The text is the court site's own text of each judgment, as its WordPress API serves it, or, where the site serves no text, the text layer of the linked PDF; no OCR is run here, and nothing is checked against the PDF. Each commit carries `Court:`, `Decided:`, `In-force:`, `Text-source:`, `Source:` and `Source-pdf:` trailers, and `Case-number:` where the site records one.
 
 ## Left out
 
-221 protected matters are not taken: children, adoption, family and matrimonial disputes (including parties who share a surname), sexual offences and anonymised parties, judged from the title, the case number and the first page. They are not listed here.
+222 protected matters are not taken: children, adoption, family and matrimonial disputes (including parties who share a surname), sexual offences and anonymised parties, judged from the title, the case number and the first page. They are not listed here.
 
 - Olin Dennie v Cecil McKie et al (https://judgments.eccourts.org/olin-dennie-v-cecil-mckie-et-al/): the site serves no text and its PDF link does not resolve
 - Adina Garnes et al v Beatrice Gumbs and John Gumbs (https://judgments.eccourts.org/adina-garnes-et-al-v-beatrice-gumbs-and-john-gumbs/): the site serves no text and its PDF link does not resolve

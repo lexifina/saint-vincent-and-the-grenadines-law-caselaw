@@ -10,7 +10,7 @@ COURT = {6: ("court-of-appeal", "Eastern Caribbean Court of Appeal"), 97: ("priv
          483: ("caribbean-court-of-justice", "Caribbean Court of Justice"),
          91: ("industrial-court", "Industrial Court"), 7: ("high-court", "High Court of Justice of Saint Vincent and the Grenadines")}
 PROTECTED_TITLE = re.compile(
-    r"(?i)\b(child|children|minor|juvenile|infant|adoption|custody|guardian(?:ship)?|divorce|matrimonial|family|maintenance|"
+    r"(?i)\b(child|children|minor|juvenile|infant|adoption|paternity|affiliation|legitimacy|custody|guardian(?:ship)?|divorce|matrimonial|family|maintenance|"
     r"sexual|rape|incest|carnal|buggery|indecent|mental health|in camera|anonymi[sz]ed)\b")
 # anonymised parties (case-sensitive): "The State v A.R", "J.A. v ...", "The State v RV", "Re X"
 ANON = re.compile(r"(?:^|\bv\.?\s+)(?:[A-Z]\.\s?){1,3}(?=\s+v\b|\s*$|\s+[A-Z][a-z])(?!\s*[A-Z][a-z]+\s+(?:&|Co|Ltd|Limited|Inc|Charles|Whitchurch))"
