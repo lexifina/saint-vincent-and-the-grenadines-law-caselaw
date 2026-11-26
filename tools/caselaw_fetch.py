@@ -1,4 +1,4 @@
-﻿"""Fetch the Saint Vincent and the Grenadines judgments (category 39) from the ECSC judgments site's WordPress API,
+"""Fetch the Saint Vincent and the Grenadines judgments (category 39) from the ECSC judgments site's WordPress API,
 then the linked PDF of every post whose site text is short. Paced; stops on 403/challenge, backs off on 429/5xx.
 
 python -I tools/caselaw_fetch.py
@@ -64,11 +64,13 @@ def main():
     jp = os.path.join(CL, "pdfs.json")
     pdfs = json.load(open(jp, encoding="utf8")) if os.path.exists(jp) else {}
     import pymupdf
-    todo = [p for p in posts if text_len(p["content"]["rendered"]) < 1500 and p["link"] not in pdfs]
+    todo = [p for p in posts if text_len(p["content"]["rendered"]) < 1500 and (p["link"] not in pdfs or pdfs[p["link"]].get("status") is None)]
     log(f"posts {len(posts)}; PDFs to fetch {len(todo)}")
     for i, p in enumerate(todo):
         acf = p.get("acf") or {}
         url = (acf.get("doc_vew") or acf.get("pdf_file_upload_new") or "").strip()
+        if url and not url.startswith("http"):  # Magic Fields upload: a bare file name
+            url = "https://judgments.eccourts.org/wp-content/files_mf/" + url
         rec = {"pdf": url}
         if url.startswith("http"):
             st, b = get(urllib.parse.quote(url, safe=":/%?=&"))

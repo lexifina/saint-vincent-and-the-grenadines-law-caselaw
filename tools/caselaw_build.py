@@ -94,10 +94,19 @@ def main():
                 why = ("the PDF is page scans with no text layer (not OCRed)" if "chars" in pi else
                        "the site serves no text and its PDF link does not resolve")
                 held.append((p["link"], title, why)); continue
-        rows.append(dict(d=d, basis=basis, title=title, court=court, text=text, link=p["link"], pdf=acf.get("doc_vew") or "",
+        rows.append(dict(d=d, basis=basis, title=title, court=court, text=text, link=p["link"],
+                         pdf=acf.get("doc_vew") or PDFS.get(p["link"], {}).get("pdf") or "",
                          case=(acf.get("case_number") or "").strip(), id=p["id"], src=src))
     rows.sort(key=lambda r: (r["d"], r["court"][0], r["title"]))
+    # append mode: keep what main already holds (and anything removed from it on purpose); add only new decisions
+    parent = subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "-q", "main"], capture_output=True, text=True).stdout.strip()
     used = set()
+    if parent:
+        lg = subprocess.run(["git", "-C", repo, "log", "--format=%(trailers:key=Source,valueonly,separator=%x0A)", "main"],
+                            capture_output=True, text=True, encoding="utf-8").stdout
+        have = {x.strip() for x in lg.split("\n") if x.strip()}
+        rows = [r for r in rows if r["link"] not in have]
+        used = set(subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--name-only", "main"], capture_output=True, text=True).stdout.split())
     p = subprocess.Popen(["git", "-C", repo, "fast-import", "--quiet", "--done"], stdin=subprocess.PIPE)
     w = p.stdin
 
@@ -120,7 +129,9 @@ def main():
         w.write(b"commit refs/heads/main\n")
         w.write(f"author {r['court'][1]} <{email}> {when}\ncommitter Lexifina <saint-vincent-and-the-grenadines-law@lexifina.com> {when}\n".encode("utf-8"))
         data(msg.encode("utf-8"))
-        hdr = f"# {r['title']}\n\n{r['court'][1]}, {r['d'].isoformat()}\nSource: {r['link']}\n\n"
+        if seq == 0 and parent:
+            w.write(f"from {parent}\n".encode())
+        hdr =f"# {r['title']}\n\n{r['court'][1]}, {r['d'].isoformat()}\nSource: {r['link']}\n\n"
         w.write(f"M 100644 inline {path}\n".encode()); data((hdr + r["text"]).encode("utf-8"))
         w.write(b"\n")
     w.write(b"done\n"); w.close(); p.wait()
