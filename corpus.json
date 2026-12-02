@@ -1,0 +1,11 @@
+{
+  "path": "saint-vincent-and-the-grenadines/national/caselaw",
+  "name": "Case law: Saint Vincent and the Grenadines: case law in git",
+  "language": "en",
+  "kind": "judgments",
+  "history": "in-force",
+  "in_force_trailer": "In-force",
+  "corpus": "vc/national/caselaw",
+  "coverage": "1,063 decisions, one file and one commit each, dated the day decided",
+  "record_note": "Court decisions, not laws. Published by Lexifina for free, non-commercial public access, with the source named. The terms the decisions are reused under are in LICENSE."
+}

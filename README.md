@@ -1,6 +1,6 @@
 # Saint Vincent and the Grenadines: case law in git
 
-Judgments of the Eastern Caribbean Supreme Court in and for Saint Vincent and the Grenadines (the High Court of Justice and the Eastern Caribbean Court of Appeal), and of the Privy Council on appeal, as the Eastern Caribbean Supreme Court publishes them on [judgments.eccourts.org](https://judgments.eccourts.org/category/saint-vincent-the-grenadines/): one file and one commit per decision, dated noon America/St_Vincent on the day of judgment the court records. Private.
+Judgments of the Eastern Caribbean Supreme Court in and for Saint Vincent and the Grenadines (the High Court of Justice and the Eastern Caribbean Court of Appeal), and of the Privy Council on appeal, as the Eastern Caribbean Supreme Court publishes them on [judgments.eccourts.org](https://judgments.eccourts.org/category/saint-vincent-the-grenadines/): one file and one commit per decision, dated noon America/St_Vincent on the day of judgment the court records.
 
 **What is in it now:** 1063 decisions (929 High Court, 132 Court of Appeal, 2 Privy Council), 1973 to 2026, under `high-court/`, `court-of-appeal/`, `privy-council/`, by year. The site lists 1345 Saint Vincent and the Grenadines entries; the rest are listed below.
 
